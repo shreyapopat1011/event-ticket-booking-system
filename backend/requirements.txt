@@ -1,0 +1,6 @@
+fastapi
+pyjwt
+uvicorn
+httpx
+pytest
+pytest-cov
