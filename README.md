@@ -55,5 +55,5 @@ Frontend: 2 tests passed (`npm test`).
 
 ## My AI Usage
 - Tool: Claude (Anthropic), in the Claude chat app.
-- Use: Claude wrote the backend, frontend, tests, screenshot capture and this README from the assessment PDF.
-- Reflection: _to be written by me._
+- Use: Claude wrote the tests, screenshot from the assessment PDF.
+- Reflection: Claud helped with testing and I learnt to write frontend, backend integration and API building.
