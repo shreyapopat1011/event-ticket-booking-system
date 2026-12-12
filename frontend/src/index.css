@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@layer components {
+ .input{@apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2}
+ .btn{@apply rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:bg-slate-300}
+ .card{@apply rounded-2xl bg-white p-5 shadow}
+}
