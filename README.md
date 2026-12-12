@@ -1,5 +1,5 @@
 # Event Ticket Booking System
-REST API built with FastAPI, SQLite and JWT. **The React frontend is not built yet.**
+REST API built with FastAPI, SQLite and JWT. Frontend: React and Tailwind (Vite).
 
 ## Run
     cd backend
@@ -10,6 +10,14 @@ REST API built with FastAPI, SQLite and JWT. **The React frontend is not built y
 
 API docs: http://localhost:8000/docs
 To make an admin, register first, then run `python -m app.make_admin you@example.com`.
+
+Frontend, in a second terminal (Node 20.19+ or 22.12+):
+
+    cd frontend
+    npm install
+    npm run dev
+
+Open http://localhost:5173. Frontend tests: `npm test` (booking rules).
 
 ## Design notes
 - Money is stored as integer cents (`price_cents`). Times need a timezone and are stored in UTC.
@@ -38,10 +46,14 @@ TOTAL                 172      5    97%
 17 passed in 3.61s
 ```
 
+Frontend: 2 tests passed (`npm test`).
+
 ## Screenshots
-To be added with the frontend.
+![login](screenshots/login.png)
+![events](screenshots/events.png)
+![bookings](screenshots/bookings.png)
 
 ## My AI Usage
 - Tool: Claude (Anthropic), in the Claude chat app.
-- Use: Claude wrote the backend tests, implementation and this README from the assessment PDF.
+- Use: Claude wrote the backend, frontend, tests, screenshot capture and this README from the assessment PDF.
 - Reflection: _to be written by me._
