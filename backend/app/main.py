@@ -3,6 +3,7 @@ import os, secrets
 from fastapi import FastAPI
 from .auth import router as auth_router
 from .db import SCHEMA, connect
+from .events import router as events_router
 
 def create_app(db_path=None, secret=None):
     app = FastAPI(title="Event Ticket Booking")
@@ -11,4 +12,5 @@ def create_app(db_path=None, secret=None):
     with connect(app.state.db) as con:
         con.executescript(SCHEMA)
     app.include_router(auth_router)
+    app.include_router(events_router)
     return app

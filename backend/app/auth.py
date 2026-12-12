@@ -20,7 +20,7 @@ def get_db(request: Request):
         yield con
 
 @router.post("/register", status_code=201)
-def register(body: Credentials, con=Depends(get_db)):
+def register(body: Credentials, con=Depends(get_db, scope="function")):
     try:
         con.execute("INSERT INTO users(email, password) VALUES (?, ?)",
                     (body.email.lower(), _hash(body.password, os.urandom(16))))
@@ -29,7 +29,7 @@ def register(body: Credentials, con=Depends(get_db)):
     return {"email": body.email.lower()}
 
 @router.post("/login")
-def login(body: Credentials, request: Request, con=Depends(get_db)):
+def login(body: Credentials, request: Request, con=Depends(get_db, scope="function")):
     row = con.execute("SELECT * FROM users WHERE email = ?", (body.email.lower(),)).fetchone()
     salt = bytes.fromhex(row["password"].split(":")[0]) if row else b""
     if not row or not hmac.compare_digest(row["password"], _hash(body.password, salt)):
@@ -38,7 +38,7 @@ def login(body: Credentials, request: Request, con=Depends(get_db)):
     return {"token": jwt.encode(claims, request.app.state.secret, "HS256"),
             "is_admin": bool(row["is_admin"])}
 
-def current_user(request: Request, token=Depends(HTTPBearer()), con=Depends(get_db)):
+def current_user(request: Request, token=Depends(HTTPBearer()), con=Depends(get_db, scope="function")):
     try:
         claims = jwt.decode(token.credentials, request.app.state.secret, ["HS256"])
     except jwt.InvalidTokenError:
