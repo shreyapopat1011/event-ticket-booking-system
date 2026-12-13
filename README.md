@@ -57,3 +57,4 @@ Frontend: 2 tests passed (`npm test`).
 - Tool: Claude (Anthropic), in the Claude chat app.
 - Use: Claude wrote the tests, screenshot from the assessment PDF.
 - Reflection: Claud helped with testing and I learnt to write frontend, backend integration and API building.
+
